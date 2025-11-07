@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Farmers Market Price Prediction</title>
+    <style>
+        body {
+             background: linear-gradient(rgba(46,204,113,0.13), rgba(44,62,80,0.18)), url("/static/images/market_bg.jpg") no-repeat center center fixed;
+             background-size: cover;
+             font-family: 'Segoe UI', sans-serif;
+            color: #34495e;
+            min-height: 100vh;
+        }
+        .form-container {
+            background: rgba(255,255,255,0.96);
+            padding: 2rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(44,62,80,0.15);
+            max-width: 480px;
+            margin: 4.5rem auto;
+        }
+        h2 {
+            color: #27ae60;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            color: #218c53;
+        }
+        select, input[type=number] {
+            width: 100%;
+            margin-bottom: 16px;
+            font-size: 1rem;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            padding: 8px 5px;
+        }
+        input[type=submit] {
+            background: #27ae60;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.07rem;
+            border-radius: 5px;
+            padding: 12px 0;
+            width: 100%;
+            box-shadow: 0 2px 6px rgba(44,62,80,0.07);
+            transition: background 0.2s;
+        }
+        input[type=submit]:hover {
+            background: #218c53;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Enter Market Data</h2>
+        <form action="/predict" method="post">
+            <label for="STATE">State:</label>
+            <select name="STATE" required>
+                {% for option in states %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="District Name">District:</label>
+            <select name="District Name" required>
+                {% for option in districts %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="Market Name">Market:</label>
+            <select name="Market Name" required>
+                {% for option in markets %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="Commodity">Commodity:</label>
+            <select name="Commodity" required>
+                {% for option in commodities %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="Variety">Variety:</label>
+            <select name="Variety" required>
+                {% for option in varieties %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="Grade">Grade:</label>
+            <select name="Grade" required>
+                {% for option in grades %}
+                <option value="{{ option }}">{{ option }}</option>
+                {% endfor %}
+            </select>
+
+            <label for="Min_Price">Min Price:</label>
+            <input type="number" step="0.01" name="Min_Price" required>
+
+            <label for="Max_Price">Max Price:</label>
+            <input type="number" step="0.01" name="Max_Price" required>
+
+            <label for="Year">Year:</label>
+            <input type="number" name="Year" min="2000" max="2100" required>
+
+            <label for="Month">Month:</label>
+            <input type="number" name="Month" min="1" max="12" required>
+
+            <input type="submit" value="Predict Price">
+        </form>
+    </div>
+</body>
+</html>

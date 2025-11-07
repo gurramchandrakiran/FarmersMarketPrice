@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ commodity }} Price Prediction</title>
+    <style>
+        body {
+            background: linear-gradient(rgba(46,204,113,0.08), rgba(44,62,80,0.13)), url("/static/images/market_bg.jpg") no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .result-container {
+            background: white;
+            margin: 4rem auto;
+            border-radius: 16px;
+            box-shadow: 0 4px 18px rgba(44,62,80,0.17);
+            padding: 2rem;
+            max-width: 470px;
+            text-align: center;
+        }
+        .commodity-image {
+            width: 90%;
+            border-radius: 12px;
+            margin-bottom: 1.4rem;
+            box-shadow: 0 2px 12px rgba(44,62,80,0.13);
+        }
+        h3 {
+            color: #27ae60;
+            margin-bottom: 1rem;
+        }
+        .info {
+            font-weight: 600;
+            font-size: 1.08rem;
+            color: #218c53;
+            margin-bottom: 0.5rem;
+        }
+        .price {
+            font-size: 1.18rem;
+        }
+        a {
+            color: #218c53;
+            text-decoration: none;
+            font-size: 1.07rem;
+            transition: color 0.2s;
+        }
+        a:hover {
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        {% if commodity.lower() == 'onion' %}
+            <img src="/static/images/onion.jpg" class="commodity-image">
+        {% elif commodity.lower() == 'tomato' %}
+            <img src="/static/images/tomato.jpg" class="commodity-image">
+        {% elif commodity.lower() == 'potato' %}
+            <img src="/static/images/potato.jpg" class="commodity-image">
+        {% elif commodity.lower() == 'rice' %}
+            <img src="/static/images/rice.jpg" class="commodity-image">
+        {% elif commodity.lower() == 'wheat' %}
+            <img src="/static/images/wheat.jpg" class="commodity-image">
+        {% else %}
+            <img src="/static/images/default_market.jpg" class="commodity-image">
+        {% endif %}
+        <div class="info">{{ commodity|capitalize }} price on {{ date }}:</div>
+        <div class="price">₹{{ prediction }}</div>
+        <a href="/">Try Another</a>
+    </div>
+</body>
+</html>
